@@ -74,7 +74,7 @@ def normalize_value(value):
 
     if MEM.match(value):
         # Translate aliases to Megabytes. e.g. 1G = 10240
-        return int(value[:-1]) * FACTORS[value[-1:]]
+        return FACTORS[value[-1:]] * int(value[:-1])
 
     if value.isdigit():
         return int(value)
